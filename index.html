@@ -923,7 +923,7 @@
     <div class="stats-bar">
         <div class="stat reveal">
             <div class="stat-value" id="stat1">0</div>
-            <div class="stat-label">Value Created</div>
+            <div class="stat-label">Code Languages</div>
         </div>
         <div class="stat reveal">
             <div class="stat-value" id="stat2">0</div>
@@ -931,7 +931,7 @@
         </div>
         <div class="stat reveal">
             <div class="stat-value" id="stat3">0</div>
-            <div class="stat-label">Apps Shipped</div>
+            <div class="stat-label">Experience Years</div>
         </div>
         <div class="stat reveal">
             <div class="stat-value" id="stat4">0</div>
@@ -1160,8 +1160,8 @@
                     <div class="skill-level">Advanced — AI/ML work</div>
                 </div>
                 <div class="skill-card learning" data-category="languages">
-                    <div class="skill-name">Rust</div>
-                    <div class="skill-level">Systems programming</div>
+                    <div class="skill-name">C#</div>
+                    <div class="skill-level">Cloud Architecture</div>
                 </div>
                 <div class="skill-card learning" data-category="languages">
                     <div class="skill-name">Go</div>
@@ -1227,10 +1227,6 @@
                 <!-- Backend -->
                 <div class="skill-card" data-category="backend">
                     <div class="skill-name">Node.js</div>
-                    <div class="skill-level">Advanced</div>
-                </div>
-                <div class="skill-card" data-category="backend">
-                    <div class="skill-name">Express.js</div>
                     <div class="skill-level">Advanced</div>
                 </div>
                 <div class="skill-card" data-category="backend">
@@ -1777,10 +1773,10 @@
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    animateStat('stat1', 8, 'M+');
+                    animateStat('stat1', 7);
                     animateStat('stat2', 250, 'K+');
                     animateStat('stat3', 5);
-                    animateStat('stat4', 15);
+                    animateStat('stat4', 13);
                     observer.unobserve(entry.target);
                 }
             });
