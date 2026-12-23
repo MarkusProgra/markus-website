@@ -16,18 +16,10 @@
             --card-bg: #ffffff;
             --card-border: #e5e5e5;
             --contrib-level-0: #ebedf0;
-            --contrib-level-1: #c6e48b;
-            --contrib-level-2: #7bc96f;
-            --contrib-level-3: #238636;
-            --contrib-level-4: #106e2b;
-            --contrib-ff-1: #ddd6fe;
-            --contrib-ff-2: #c4b5fd;
-            --contrib-ff-3: #a78bfa;
-            --contrib-ff-4: #7c3aed;
-            --contrib-both-1: #c7d2fe;
-            --contrib-both-2: #a5b4fc;
-            --contrib-both-3: #818cf8;
-            --contrib-both-4: #4f46e5;
+            --contrib-level-1: #bfdbfe;
+            --contrib-level-2: #93c5fd;
+            --contrib-level-3: #3b82f6;
+            --contrib-level-4: #1e40af;
         }
 
         [data-theme="dark"] {
@@ -41,18 +33,10 @@
             --card-bg: #0d0d0d;
             --card-border: #1c1c1c;
             --contrib-level-0: #161b22;
-            --contrib-level-1: #0e4429;
-            --contrib-level-2: #006d32;
-            --contrib-level-3: #26a641;
-            --contrib-level-4: #39d353;
-            --contrib-ff-1: #312e81;
-            --contrib-ff-2: #5b21b6;
-            --contrib-ff-3: #7c3aed;
-            --contrib-ff-4: #a78bfa;
-            --contrib-both-1: #3730a3;
-            --contrib-both-2: #4f46e5;
-            --contrib-both-3: #6366f1;
-            --contrib-both-4: #a5b4fc;
+            --contrib-level-1: #1e3a8a;
+            --contrib-level-2: #2563eb;
+            --contrib-level-3: #3b82f6;
+            --contrib-level-4: #93c5fd;
         }
 
         * {
@@ -446,26 +430,10 @@
             color: var(--text-secondary);
         }
 
-        .contrib-stats {
-            display: flex;
-            gap: 20px;
-        }
-
-        .contrib-stat {
-            text-align: center;
-        }
-
-        .contrib-stat-value {
-            font-size: 1.25rem;
-            font-weight: 600;
-            letter-spacing: -0.022em;
-        }
-
-        .contrib-stat-label {
-            font-size: 0.65rem;
+        .contrib-subtitle {
+            margin-top: 3px;
+            font-size: 0.72rem;
             color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
         }
 
         .contrib-grid {
@@ -497,16 +465,6 @@
         .contrib-cell.level-2 { background: var(--contrib-level-2); }
         .contrib-cell.level-3 { background: var(--contrib-level-3); }
         .contrib-cell.level-4 { background: var(--contrib-level-4); }
-
-        .contrib-cell.ff-1 { background: var(--contrib-ff-1); }
-        .contrib-cell.ff-2 { background: var(--contrib-ff-2); }
-        .contrib-cell.ff-3 { background: var(--contrib-ff-3); }
-        .contrib-cell.ff-4 { background: var(--contrib-ff-4); }
-
-        .contrib-cell.both-1 { background: var(--contrib-both-1); }
-        .contrib-cell.both-2 { background: var(--contrib-both-2); }
-        .contrib-cell.both-3 { background: var(--contrib-both-3); }
-        .contrib-cell.both-4 { background: var(--contrib-both-4); }
 
         .contrib-cell.blank {
             background: transparent;
@@ -548,17 +506,6 @@
             color: var(--text-secondary);
         }
 
-        .legend-tag {
-            margin: 0 3px 0 10px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .legend-tag:first-child {
-            margin-left: 0;
-        }
-
         .contrib-legend-cell {
             width: 12px;
             height: 12px;
@@ -585,109 +532,14 @@
             margin-top: 4px;
         }
 
-        /* Terminal AI panel */
-        .ai-panel {
-            margin-top: 22px;
-        }
-
-        .ai-panel-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 12px;
+        .code-stats {
             flex-wrap: wrap;
-            margin-bottom: 12px;
         }
 
-        .ai-panel-title {
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .ai-panel-note {
-            font-size: 0.65rem;
-            color: var(--text-secondary);
-        }
-
-        .ai-metrics {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 10px;
-        }
-
-        .ai-metric-value {
-            font-size: 1.25rem;
-            font-weight: 600;
-            letter-spacing: -0.022em;
-        }
-
-        .ai-metric-label {
-            font-size: 0.65rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-top: 2px;
-        }
-
-        .ai-bars {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 16px;
-        }
-
-        .ai-bars-title {
-            font-size: 0.65rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 8px;
-        }
-
-        .ai-bar-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 6px;
-        }
-
-        .ai-bar-name {
-            font-size: 0.7rem;
-            width: 120px;
-            flex: 0 0 auto;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .ai-bar-track {
-            flex: 1;
-            height: 6px;
-            border-radius: 3px;
-            background: var(--border-light);
-            overflow: hidden;
-        }
-
-        .ai-bar-fill {
-            height: 100%;
-            border-radius: 3px;
-            background: var(--accent);
-        }
-
-        .ai-bar-val {
-            font-size: 0.65rem;
-            color: var(--text-secondary);
-            flex: 0 0 auto;
-            min-width: 38px;
-            text-align: right;
-        }
-
-        .ai-panel-foot {
-            margin-top: 12px;
-            font-size: 0.65rem;
+        .code-compose {
+            margin-top: 14px;
+            font-size: 0.72rem;
+            line-height: 1.6;
             color: var(--text-secondary);
         }
 
@@ -1008,18 +860,6 @@
                 height: 10px;
             }
 
-            .ai-metrics {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .ai-bars {
-                grid-template-columns: 1fr;
-            }
-
-            .ai-bar-name {
-                width: 96px;
-            }
-
             .code-stats {
                 flex-direction: column;
                 gap: 16px;
@@ -1131,7 +971,6 @@
                 &nbsp;&nbsp;name: <span class="string">"Markus Hoffmann"</span>,<br>
                 &nbsp;&nbsp;age: <span class="number">18</span>,<br>
                 &nbsp;&nbsp;commits2026: <span class="number">895</span>,<br>
-                &nbsp;&nbsp;aiTokens: <span class="number">993498762</span>,<br>
                 &nbsp;&nbsp;buildingHours: <span class="number">688</span>,<br>
                 &nbsp;&nbsp;ships: <span class="keyword">true</span><br>
                 };
@@ -1140,90 +979,44 @@
             <!-- Contribution Grid -->
             <div class="contrib-grid-container">
                 <div class="contrib-grid-header">
-                    <div class="contrib-title">2026 Activity · GitHub + FlutterFlow</div>
-                    <div class="contrib-stats">
-                        <div class="contrib-stat">
-                            <div class="contrib-stat-value" id="totalContribs">0</div>
-                            <div class="contrib-stat-label">Total Commits</div>
-                        </div>
-                        <div class="contrib-stat">
-                            <div class="contrib-stat-value" id="avgPerDay">0</div>
-                            <div class="contrib-stat-label">Per Active Day</div>
-                        </div>
-                        <div class="contrib-stat">
-                            <div class="contrib-stat-value" id="maxStreak">0</div>
-                            <div class="contrib-stat-label" title="Studio streak from FlutterFlow Wrapped 2026 — the commit-only streak is 9 days">Longest Streak</div>
-                        </div>
+                    <div>
+                        <div class="contrib-title">2026 Activity</div>
+                        <div class="contrib-subtitle">Everything merged into one grid — GitHub commits · FlutterFlow studio · Terminal AI</div>
                     </div>
                 </div>
                 <div class="contrib-grid" id="contribGrid"></div>
                 <div class="contrib-legend">
-                    <span class="legend-tag">GitHub</span>
+                    <span>Less</span>
                     <div class="contrib-legend-cell" style="background: var(--contrib-level-1)"></div>
                     <div class="contrib-legend-cell" style="background: var(--contrib-level-2)"></div>
                     <div class="contrib-legend-cell" style="background: var(--contrib-level-3)"></div>
                     <div class="contrib-legend-cell" style="background: var(--contrib-level-4)"></div>
-                    <span class="legend-tag">FlutterFlow</span>
-                    <div class="contrib-legend-cell" style="background: var(--contrib-ff-1)"></div>
-                    <div class="contrib-legend-cell" style="background: var(--contrib-ff-2)"></div>
-                    <div class="contrib-legend-cell" style="background: var(--contrib-ff-3)"></div>
-                    <div class="contrib-legend-cell" style="background: var(--contrib-ff-4)"></div>
-                    <span class="legend-tag">Both</span>
-                    <div class="contrib-legend-cell" style="background: var(--contrib-both-4)"></div>
+                    <span>More</span>
                 </div>
             </div>
 
             <div class="code-stats">
                 <div>
                     <div class="code-stat-value">288</div>
-                    <div class="code-stat-label">Active days — all sources</div>
+                    <div class="code-stat-label">Active days</div>
                 </div>
                 <div>
                     <div class="code-stat-value">688h</div>
-                    <div class="code-stat-label">Building — Studio + Terminal AI</div>
+                    <div class="code-stat-label">Building hours</div>
                 </div>
+                <div>
+                    <div class="code-stat-value">895</div>
+                    <div class="code-stat-label">Commits</div>
+                </div>
+                <div>
+                    <div class="code-stat-value">993.5M</div>
+                    <div class="code-stat-label">AI tokens</div>
+                </div>
+            </div>
+            <div class="code-compose">
+                What goes in: 274 FlutterFlow studio days (617h, 51-day streak) · 70.6h terminal AI across 34 Claude Code sessions (1,885 code edits) · 895 commits across 8 GitHub repos · snapshot Dec 23, 2026
             </div>
 
-            <!-- Terminal AI sessions (Claude Code transcripts, snapshot Dec 23 2026) -->
-            <div class="ai-panel">
-                <div class="ai-panel-top">
-                    <div class="ai-panel-title">Terminal AI Sessions</div>
-                    <div class="ai-panel-note">Claude Code 2026 · active time estimated from transcript gaps</div>
-                </div>
-                <div class="ai-metrics">
-                    <div class="ai-metric">
-                        <div class="ai-metric-value">993.5M</div>
-                        <div class="ai-metric-label">Tokens in + out</div>
-                    </div>
-                    <div class="ai-metric">
-                        <div class="ai-metric-value">34</div>
-                        <div class="ai-metric-label">Sessions</div>
-                    </div>
-                    <div class="ai-metric">
-                        <div class="ai-metric-value">71h</div>
-                        <div class="ai-metric-label">Active time (est.)</div>
-                    </div>
-                    <div class="ai-metric">
-                        <div class="ai-metric-value">1,885</div>
-                        <div class="ai-metric-label">Code edits</div>
-                    </div>
-                </div>
-                <div class="ai-bars">
-                    <div>
-                        <div class="ai-bars-title">Top models — tokens</div>
-                        <div class="ai-bar-row"><span class="ai-bar-name">GLM-5.3 Flash</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 100%"></div></div><span class="ai-bar-val">965M</span></div>
-                        <div class="ai-bar-row"><span class="ai-bar-name">Kimi K3.1 Pro</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 3%"></div></div><span class="ai-bar-val">28M</span></div>
-                        <div class="ai-bar-row"><span class="ai-bar-name">Claude (Fable + Opus)</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 2%"></div></div><span class="ai-bar-val">377K</span></div>
-                    </div>
-                    <div>
-                        <div class="ai-bars-title">Top projects — tokens</div>
-                        <div class="ai-bar-row"><span class="ai-bar-name">thehumanstockmarket</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 100%"></div></div><span class="ai-bar-val">503M</span></div>
-                        <div class="ai-bar-row"><span class="ai-bar-name">markusmac2</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 25%"></div></div><span class="ai-bar-val">126M</span></div>
-                        <div class="ai-bar-row"><span class="ai-bar-name">pipoll-redisgned</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 24%"></div></div><span class="ai-bar-val">119M</span></div>
-                    </div>
-                </div>
-                <div class="ai-panel-foot">6,258 events on 32 active days · longest session 18.6h · snapshot Dec 23, 2026</div>
-            </div>
             <div class="code-links">
                 <a href="https://wrapped-2026.flutterflow.io/1a2e97885a34e4a52455923d5fa758f2ee4d2b95?look=flutterflow&amp;palette=studio&amp;theme=light&amp;stage=2" target="_blank" class="code-link">
                     View FlutterFlow Wrapped →
@@ -1820,19 +1613,17 @@
         resizeCanvas();
         drawDots();
 
-        // GitHub-style contribution grid built from REAL data:
-        // 1. Commits — `git log --all` (commit dates) merged across my 8 GitHub repos
-        //    in 2026: magiment, markus-website, pipoll-redisgned, pipoll-website,
-        //    thehumanstockmarket, AirClick, heaven.or.hell, ho-oh-website.
-        //    Snapshot 2026-12-23; Jan-Apr has no commits because the first push was May 9.
-        // 2. FlutterFlow — per-day studio intensity (0-4) from Wrapped 2026,
-        //    the same 52x7 chunks the wrapped heatmap renders (Firestore doc
-        //    users_2026/1a2e9788...). Validated: 274 active days, busiest day
-        //    Mar 11, last active Dec 19. Purple = studio only, green = commits
-        //    only, indigo = both on the same day.
-        // 3. Terminal AI — panel stats come from raw Claude Code transcripts
-        //    (~/.claude/projects, 37 files): 6,258 events, 993.5M tokens,
-        //    1,885 Edit/Write tool calls, 70.6h est. active time. Snapshot Dec 23 2026.
+        // Minimal 2026 activity grid — everything merged into ONE blue scale.
+        // Cell intensity = the day's strongest signal (max of both sources):
+        // 1. GitHub commits — `git log --all` across my 8 GitHub repos (895 in
+        //    2026: magiment, markus-website, pipoll-redisgned, pipoll-website,
+        //    thehumanstockmarket, AirClick, heaven.or.hell, ho-oh-website).
+        //    Snapshot 2026-12-23; first push was May 9.
+        // 2. FlutterFlow studio — per-day intensity (0-4) from Wrapped 2026
+        //    (Firestore doc users_2026/1a2e9788..., validated: 274 active days,
+        //    busiest Mar 11, last active Dec 19).
+        // Hover tooltips name the sources behind each day; the big-number tiles
+        // and the "What goes in" line carry the cross-source totals.
         const COMMIT_DATA = {"2026-05-09":3,"2026-05-10":22,"2026-05-13":1,"2026-05-15":1,"2026-05-16":51,"2026-05-17":37,"2026-05-18":5,"2026-05-20":10,"2026-05-25":1,"2026-05-31":1,"2026-06-02":3,"2026-06-17":13,"2026-06-21":2,"2026-06-25":3,"2026-07-01":1,"2026-07-04":7,"2026-07-08":4,"2026-07-09":1,"2026-07-10":1,"2026-07-11":3,"2026-07-24":1,"2026-07-27":12,"2026-07-28":3,"2026-07-29":3,"2026-08-03":1,"2026-08-04":1,"2026-08-05":1,"2026-08-08":1,"2026-08-09":1,"2026-08-16":3,"2026-08-19":8,"2026-08-24":3,"2026-08-25":4,"2026-08-27":2,"2026-08-29":2,"2026-08-30":4,"2026-09-04":3,"2026-09-14":1,"2026-09-15":3,"2026-09-18":14,"2026-10-07":12,"2026-10-21":18,"2026-10-23":3,"2026-10-25":2,"2026-10-26":6,"2026-10-30":9,"2026-11-01":7,"2026-11-02":32,"2026-11-03":32,"2026-11-04":4,"2026-11-07":9,"2026-11-08":6,"2026-11-09":23,"2026-11-11":3,"2026-11-12":12,"2026-11-16":8,"2026-11-17":18,"2026-11-18":22,"2026-11-22":3,"2026-11-23":3,"2026-11-24":6,"2026-11-25":10,"2026-11-27":16,"2026-11-28":11,"2026-11-29":2,"2026-11-30":10,"2026-12-01":14,"2026-12-02":13,"2026-12-03":19,"2026-12-04":28,"2026-12-05":46,"2026-12-08":8,"2026-12-15":17,"2026-12-16":51,"2026-12-17":5,"2026-12-18":26,"2026-12-19":5,"2026-12-20":28,"2026-12-21":42,"2026-12-22":62,"2026-12-23":3};
 
         // FlutterFlow studio heatmap: 52 chunks x 7 days starting Jan 1, 2026,
@@ -1851,18 +1642,9 @@
             const dayCount = ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) ? 366 : 365;
 
             const days = [];
-            let total = 0, active = 0, cur = 0, maxStreak = 0;
             for (let i = 0; i < dayCount; i++) {
                 const date = new Date(year, 0, 1 + i);
                 const count = COMMIT_DATA[dateKey(date)] || 0;
-                total += count;
-                if (count > 0) {
-                    active++;
-                    cur++;
-                    maxStreak = Math.max(maxStreak, cur);
-                } else {
-                    cur = 0;
-                }
                 // GitHub commit level (0-4)
                 let level = 0;
                 if (count >= 10) level = 4;
@@ -1891,20 +1673,18 @@
                 if (contribution.date.getTime() > today.getTime()) {
                     // Days that haven't happened yet — leave them empty
                     cell.className = 'contrib-cell blank';
-                } else if (contribution.count > 0 && contribution.ff > 0) {
-                    cell.className = `contrib-cell both-${Math.max(contribution.level, contribution.ff)}`;
-                    cell.setAttribute('data-tooltip', `${commitText} · FlutterFlow ${FF_LABELS[contribution.ff]} on ${stamp}`);
-                } else if (contribution.count > 0) {
-                    cell.className = `contrib-cell level-${contribution.level}`;
-                    cell.setAttribute('data-tooltip', `${commitText} on ${stamp}`);
-                } else if (contribution.ff > 0) {
-                    // Studio day with no commits
-                    cell.className = `contrib-cell ff-${contribution.ff}`;
-                    cell.setAttribute('data-tooltip', `FlutterFlow ${FF_LABELS[contribution.ff]} on ${stamp}`);
                 } else {
-                    // No commits and no studio activity
-                    cell.className = 'contrib-cell level-0';
-                    cell.setAttribute('data-tooltip', `No activity on ${stamp}`);
+                    // One blue scale: intensity = the day's strongest signal
+                    cell.className = `contrib-cell level-${Math.max(contribution.level, contribution.ff)}`;
+                    if (contribution.count > 0 && contribution.ff > 0) {
+                        cell.setAttribute('data-tooltip', `${commitText} · FlutterFlow ${FF_LABELS[contribution.ff]} on ${stamp}`);
+                    } else if (contribution.count > 0) {
+                        cell.setAttribute('data-tooltip', `${commitText} on ${stamp}`);
+                    } else if (contribution.ff > 0) {
+                        cell.setAttribute('data-tooltip', `FlutterFlow ${FF_LABELS[contribution.ff]} on ${stamp}`);
+                    } else {
+                        cell.setAttribute('data-tooltip', `No activity on ${stamp}`);
+                    }
                 }
 
                 // Stagger animation
@@ -1918,21 +1698,6 @@
 
                 grid.appendChild(cell);
             });
-
-            // Stats computed live from the same data
-            const perActiveDay = active > 0 ? Math.round(total / active) : 0;
-
-            // Longest streak, merged across sources: Wrapped 2026 reports a 51-day
-            // studio streak, which beats the commit-only streak — so 51 it is.
-            const WRAPPED_STREAK = 51;
-            const longestStreak = Math.max(maxStreak, WRAPPED_STREAK);
-
-            // Animate stats
-            setTimeout(() => {
-                animateValue('totalContribs', total, 0, 2000);
-                animateValue('avgPerDay', perActiveDay, 0, 1500);
-                animateValue('maxStreak', longestStreak, 0, 100);
-            }, 500);
         }
 
         function animateValue(id, end, start, duration) {
