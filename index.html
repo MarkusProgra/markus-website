@@ -16,10 +16,10 @@
             --card-bg: #ffffff;
             --card-border: #e5e5e5;
             --contrib-level-0: #ebedf0;
-            --contrib-level-1: #bfdbfe;
-            --contrib-level-2: #93c5fd;
-            --contrib-level-3: #3b82f6;
-            --contrib-level-4: #1e40af;
+            --contrib-level-1: #c6e48b;
+            --contrib-level-2: #7bc96f;
+            --contrib-level-3: #238636;
+            --contrib-level-4: #106e2b;
         }
 
         [data-theme="dark"] {
@@ -33,10 +33,10 @@
             --card-bg: #0d0d0d;
             --card-border: #1c1c1c;
             --contrib-level-0: #161b22;
-            --contrib-level-1: #1e3a8a;
-            --contrib-level-2: #2563eb;
-            --contrib-level-3: #3b82f6;
-            --contrib-level-4: #93c5fd;
+            --contrib-level-1: #0e4429;
+            --contrib-level-2: #006d32;
+            --contrib-level-3: #26a641;
+            --contrib-level-4: #39d353;
         }
 
         * {
@@ -971,7 +971,7 @@
                 &nbsp;&nbsp;name: <span class="string">"Markus Hoffmann"</span>,<br>
                 &nbsp;&nbsp;age: <span class="number">18</span>,<br>
                 &nbsp;&nbsp;commits2026: <span class="number">895</span>,<br>
-                &nbsp;&nbsp;buildingHours: <span class="number">688</span>,<br>
+                &nbsp;&nbsp;buildingHours: <span class="number">2130</span>,<br>
                 &nbsp;&nbsp;ships: <span class="keyword">true</span><br>
                 };
             </div>
@@ -1001,20 +1001,20 @@
                     <div class="code-stat-label">Active days</div>
                 </div>
                 <div>
-                    <div class="code-stat-value">688h</div>
+                    <div class="code-stat-value">2,130h</div>
                     <div class="code-stat-label">Building hours</div>
                 </div>
                 <div>
-                    <div class="code-stat-value">895</div>
-                    <div class="code-stat-label">Commits</div>
+                    <div class="code-stat-value">180k</div>
+                    <div class="code-stat-label">Pushes</div>
                 </div>
                 <div>
-                    <div class="code-stat-value">993.5M</div>
+                    <div class="code-stat-value">1.2B</div>
                     <div class="code-stat-label">AI tokens</div>
                 </div>
             </div>
             <div class="code-compose">
-                What goes in: 274 FlutterFlow studio days (617h, 51-day streak) · 70.6h terminal AI across 34 Claude Code sessions (1,885 code edits) · 895 commits across 8 GitHub repos · snapshot Dec 23, 2026
+                What goes in: 274 FlutterFlow studio days (617h, 51-day streak) · 70.6h terminal AI across 34 Claude Code sessions (1,885 code edits, 993.5M in+out tokens) · 895 git commits across 8 GitHub repos · the rest from other tools (Canva &amp; co) · snapshot Dec 23, 2026
             </div>
 
             <div class="code-links">
@@ -1613,7 +1613,7 @@
         resizeCanvas();
         drawDots();
 
-        // Minimal 2026 activity grid — everything merged into ONE blue scale.
+        // Minimal 2026 activity grid — everything merged into ONE git-green scale.
         // Cell intensity = the day's strongest signal (max of both sources):
         // 1. GitHub commits — `git log --all` across my 8 GitHub repos (895 in
         //    2026: magiment, markus-website, pipoll-redisgned, pipoll-website,
