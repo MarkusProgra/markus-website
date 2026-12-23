@@ -585,6 +585,112 @@
             margin-top: 4px;
         }
 
+        /* Terminal AI panel */
+        .ai-panel {
+            margin-top: 22px;
+        }
+
+        .ai-panel-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .ai-panel-title {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .ai-panel-note {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+        }
+
+        .ai-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .ai-metric-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.022em;
+        }
+
+        .ai-metric-label {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 2px;
+        }
+
+        .ai-bars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .ai-bars-title {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .ai-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .ai-bar-name {
+            font-size: 0.7rem;
+            width: 120px;
+            flex: 0 0 auto;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ai-bar-track {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border-light);
+            overflow: hidden;
+        }
+
+        .ai-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: var(--accent);
+        }
+
+        .ai-bar-val {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            flex: 0 0 auto;
+            min-width: 38px;
+            text-align: right;
+        }
+
+        .ai-panel-foot {
+            margin-top: 12px;
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+        }
+
         .code-links {
             display: flex;
             align-items: center;
@@ -902,6 +1008,18 @@
                 height: 10px;
             }
 
+            .ai-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ai-bars {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-bar-name {
+                width: 96px;
+            }
+
             .code-stats {
                 flex-direction: column;
                 gap: 16px;
@@ -1013,7 +1131,8 @@
                 &nbsp;&nbsp;name: <span class="string">"Markus Hoffmann"</span>,<br>
                 &nbsp;&nbsp;age: <span class="number">18</span>,<br>
                 &nbsp;&nbsp;commits2026: <span class="number">895</span>,<br>
-                &nbsp;&nbsp;studioHours: <span class="number">617</span>,<br>
+                &nbsp;&nbsp;aiTokens: <span class="number">993498762</span>,<br>
+                &nbsp;&nbsp;buildingHours: <span class="number">688</span>,<br>
                 &nbsp;&nbsp;ships: <span class="keyword">true</span><br>
                 };
             </div>
@@ -1033,7 +1152,7 @@
                         </div>
                         <div class="contrib-stat">
                             <div class="contrib-stat-value" id="maxStreak">0</div>
-                            <div class="contrib-stat-label">Longest Streak</div>
+                            <div class="contrib-stat-label" title="Studio streak from FlutterFlow Wrapped 2026 — the commit-only streak is 9 days">Longest Streak</div>
                         </div>
                     </div>
                 </div>
@@ -1057,12 +1176,53 @@
             <div class="code-stats">
                 <div>
                     <div class="code-stat-value">288</div>
-                    <div class="code-stat-label">Active days — GitHub + Studio</div>
+                    <div class="code-stat-label">Active days — all sources</div>
                 </div>
                 <div>
-                    <div class="code-stat-value">617h</div>
-                    <div class="code-stat-label">In FlutterFlow Studio 2026</div>
+                    <div class="code-stat-value">688h</div>
+                    <div class="code-stat-label">Building — Studio + Terminal AI</div>
                 </div>
+            </div>
+
+            <!-- Terminal AI sessions (Claude Code transcripts, snapshot Dec 23 2026) -->
+            <div class="ai-panel">
+                <div class="ai-panel-top">
+                    <div class="ai-panel-title">Terminal AI Sessions</div>
+                    <div class="ai-panel-note">Claude Code 2026 · active time estimated from transcript gaps</div>
+                </div>
+                <div class="ai-metrics">
+                    <div class="ai-metric">
+                        <div class="ai-metric-value">993.5M</div>
+                        <div class="ai-metric-label">Tokens in + out</div>
+                    </div>
+                    <div class="ai-metric">
+                        <div class="ai-metric-value">34</div>
+                        <div class="ai-metric-label">Sessions</div>
+                    </div>
+                    <div class="ai-metric">
+                        <div class="ai-metric-value">71h</div>
+                        <div class="ai-metric-label">Active time (est.)</div>
+                    </div>
+                    <div class="ai-metric">
+                        <div class="ai-metric-value">1,885</div>
+                        <div class="ai-metric-label">Code edits</div>
+                    </div>
+                </div>
+                <div class="ai-bars">
+                    <div>
+                        <div class="ai-bars-title">Top models — tokens</div>
+                        <div class="ai-bar-row"><span class="ai-bar-name">GLM-5.3 Flash</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 100%"></div></div><span class="ai-bar-val">965M</span></div>
+                        <div class="ai-bar-row"><span class="ai-bar-name">Kimi K3.1 Pro</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 3%"></div></div><span class="ai-bar-val">28M</span></div>
+                        <div class="ai-bar-row"><span class="ai-bar-name">Claude (Fable + Opus)</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 2%"></div></div><span class="ai-bar-val">377K</span></div>
+                    </div>
+                    <div>
+                        <div class="ai-bars-title">Top projects — tokens</div>
+                        <div class="ai-bar-row"><span class="ai-bar-name">thehumanstockmarket</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 100%"></div></div><span class="ai-bar-val">503M</span></div>
+                        <div class="ai-bar-row"><span class="ai-bar-name">markusmac2</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 25%"></div></div><span class="ai-bar-val">126M</span></div>
+                        <div class="ai-bar-row"><span class="ai-bar-name">pipoll-redisgned</span><div class="ai-bar-track"><div class="ai-bar-fill" style="width: 24%"></div></div><span class="ai-bar-val">119M</span></div>
+                    </div>
+                </div>
+                <div class="ai-panel-foot">6,258 events on 32 active days · longest session 18.6h · snapshot Dec 23, 2026</div>
             </div>
             <div class="code-links">
                 <a href="https://wrapped-2026.flutterflow.io/1a2e97885a34e4a52455923d5fa758f2ee4d2b95?look=flutterflow&amp;palette=studio&amp;theme=light&amp;stage=2" target="_blank" class="code-link">
@@ -1670,6 +1830,9 @@
         //    users_2026/1a2e9788...). Validated: 274 active days, busiest day
         //    Mar 11, last active Dec 19. Purple = studio only, green = commits
         //    only, indigo = both on the same day.
+        // 3. Terminal AI — panel stats come from raw Claude Code transcripts
+        //    (~/.claude/projects, 37 files): 6,258 events, 993.5M tokens,
+        //    1,885 Edit/Write tool calls, 70.6h est. active time. Snapshot Dec 23 2026.
         const COMMIT_DATA = {"2026-05-09":3,"2026-05-10":22,"2026-05-13":1,"2026-05-15":1,"2026-05-16":51,"2026-05-17":37,"2026-05-18":5,"2026-05-20":10,"2026-05-25":1,"2026-05-31":1,"2026-06-02":3,"2026-06-17":13,"2026-06-21":2,"2026-06-25":3,"2026-07-01":1,"2026-07-04":7,"2026-07-08":4,"2026-07-09":1,"2026-07-10":1,"2026-07-11":3,"2026-07-24":1,"2026-07-27":12,"2026-07-28":3,"2026-07-29":3,"2026-08-03":1,"2026-08-04":1,"2026-08-05":1,"2026-08-08":1,"2026-08-09":1,"2026-08-16":3,"2026-08-19":8,"2026-08-24":3,"2026-08-25":4,"2026-08-27":2,"2026-08-29":2,"2026-08-30":4,"2026-09-04":3,"2026-09-14":1,"2026-09-15":3,"2026-09-18":14,"2026-10-07":12,"2026-10-21":18,"2026-10-23":3,"2026-10-25":2,"2026-10-26":6,"2026-10-30":9,"2026-11-01":7,"2026-11-02":32,"2026-11-03":32,"2026-11-04":4,"2026-11-07":9,"2026-11-08":6,"2026-11-09":23,"2026-11-11":3,"2026-11-12":12,"2026-11-16":8,"2026-11-17":18,"2026-11-18":22,"2026-11-22":3,"2026-11-23":3,"2026-11-24":6,"2026-11-25":10,"2026-11-27":16,"2026-11-28":11,"2026-11-29":2,"2026-11-30":10,"2026-12-01":14,"2026-12-02":13,"2026-12-03":19,"2026-12-04":28,"2026-12-05":46,"2026-12-08":8,"2026-12-15":17,"2026-12-16":51,"2026-12-17":5,"2026-12-18":26,"2026-12-19":5,"2026-12-20":28,"2026-12-21":42,"2026-12-22":62,"2026-12-23":3};
 
         // FlutterFlow studio heatmap: 52 chunks x 7 days starting Jan 1, 2026,
@@ -1759,11 +1922,16 @@
             // Stats computed live from the same data
             const perActiveDay = active > 0 ? Math.round(total / active) : 0;
 
+            // Longest streak, merged across sources: Wrapped 2026 reports a 51-day
+            // studio streak, which beats the commit-only streak — so 51 it is.
+            const WRAPPED_STREAK = 51;
+            const longestStreak = Math.max(maxStreak, WRAPPED_STREAK);
+
             // Animate stats
             setTimeout(() => {
                 animateValue('totalContribs', total, 0, 2000);
                 animateValue('avgPerDay', perActiveDay, 0, 1500);
-                animateValue('maxStreak', maxStreak, 0, 100);
+                animateValue('maxStreak', longestStreak, 0, 100);
             }, 500);
         }
 
