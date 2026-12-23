@@ -454,7 +454,9 @@
 
         .contrib-grid {
             display: grid;
-            grid-template-columns: repeat(53, 1fr);
+            grid-template-columns: repeat(53, 12px);
+            grid-template-rows: repeat(7, 12px);
+            grid-auto-flow: column;
             gap: 3px;
             overflow-x: auto;
             padding-bottom: 8px;
@@ -479,6 +481,15 @@
         .contrib-cell.level-2 { background: var(--contrib-level-2); }
         .contrib-cell.level-3 { background: var(--contrib-level-3); }
         .contrib-cell.level-4 { background: var(--contrib-level-4); }
+
+        .contrib-cell.blank {
+            background: transparent;
+            cursor: default;
+        }
+
+        .contrib-cell.blank::after {
+            display: none;
+        }
 
         .contrib-cell::after {
             content: attr(data-tooltip);
@@ -537,11 +548,18 @@
             margin-top: 4px;
         }
 
+        .code-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
         .code-link {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            margin-top: 24px;
             font-size: 0.85rem;
             color: var(--accent);
         }
@@ -837,6 +855,8 @@
             }
 
             .contrib-grid {
+                grid-template-columns: repeat(53, 10px);
+                grid-template-rows: repeat(7, 10px);
                 gap: 2px;
             }
 
@@ -955,7 +975,7 @@
                 <span class="keyword">const</span> builder = {<br>
                 &nbsp;&nbsp;name: <span class="string">"Markus Hoffmann"</span>,<br>
                 &nbsp;&nbsp;age: <span class="number">18</span>,<br>
-                &nbsp;&nbsp;codeEdits: <span class="number">252847</span>,<br>
+                &nbsp;&nbsp;commits2026: <span class="number">895</span>,<br>
                 &nbsp;&nbsp;ships: <span class="keyword">true</span><br>
                 };
             </div>
@@ -963,19 +983,19 @@
             <!-- Contribution Grid -->
             <div class="contrib-grid-container">
                 <div class="contrib-grid-header">
-                    <div class="contrib-title">2025 Activity</div>
+                    <div class="contrib-title">2026 GitHub Activity</div>
                     <div class="contrib-stats">
                         <div class="contrib-stat">
                             <div class="contrib-stat-value" id="totalContribs">0</div>
-                            <div class="contrib-stat-label">Total Edits</div>
+                            <div class="contrib-stat-label">Total Commits</div>
                         </div>
                         <div class="contrib-stat">
                             <div class="contrib-stat-value" id="avgPerDay">0</div>
-                            <div class="contrib-stat-label">Avg/Day</div>
+                            <div class="contrib-stat-label">Per Active Day</div>
                         </div>
                         <div class="contrib-stat">
                             <div class="contrib-stat-value" id="maxStreak">0</div>
-                            <div class="contrib-stat-label">Day Streak</div>
+                            <div class="contrib-stat-label">Longest Streak</div>
                         </div>
                     </div>
                 </div>
@@ -993,17 +1013,22 @@
 
             <div class="code-stats">
                 <div>
-                    <div class="code-stat-value">280K+</div>
-                    <div class="code-stat-label">Code edits in 2025</div>
+                    <div class="code-stat-value">8</div>
+                    <div class="code-stat-label">Repos with commits in 2026</div>
                 </div>
                 <div>
-                    <div class="code-stat-value">~1375</div>
-                    <div class="code-stat-label">Edits per day</div>
+                    <div class="code-stat-value">62</div>
+                    <div class="code-stat-label">Busiest day (Dec 22)</div>
                 </div>
             </div>
-            <a href="https://wrapped-2025.web.app/app/1a2e97885a34e4a52455923d5fa758f2ee4d2b95?shared=true&persona=motion_master" target="_blank" class="code-link">
-                View Flutterflow Wrapped →
-            </a>
+            <div class="code-links">
+                <a href="https://wrapped-2026.flutterflow.io/1a2e97885a34e4a52455923d5fa758f2ee4d2b95?look=flutterflow&amp;palette=studio&amp;theme=light&amp;stage=2" target="_blank" class="code-link">
+                    View FlutterFlow Wrapped →
+                </a>
+                <a href="https://github.com/MarkusProgra" target="_blank" class="code-link">
+                    Verify commits on GitHub →
+                </a>
+            </div>
         </div>
 
         <!-- Projects Grid -->
@@ -1592,85 +1617,64 @@
         resizeCanvas();
         drawDots();
 
-        // Generate GitHub-style contribution grid (80% density)
+        // GitHub-style contribution grid built from REAL commit data:
+        // `git log --all` (commit dates) merged across my 8 GitHub repos in 2026 —
+        // magiment, markus-website, pipoll-redisgned, pipoll-website,
+        // thehumanstockmarket, AirClick, heaven.or.hell, ho-oh-website.
+        // Snapshot generated 2026-12-23. Jan–Apr is empty: first push was May 9.
+        const COMMIT_DATA = {"2026-05-09":3,"2026-05-10":22,"2026-05-13":1,"2026-05-15":1,"2026-05-16":51,"2026-05-17":37,"2026-05-18":5,"2026-05-20":10,"2026-05-25":1,"2026-05-31":1,"2026-06-02":3,"2026-06-17":13,"2026-06-21":2,"2026-06-25":3,"2026-07-01":1,"2026-07-04":7,"2026-07-08":4,"2026-07-09":1,"2026-07-10":1,"2026-07-11":3,"2026-07-24":1,"2026-07-27":12,"2026-07-28":3,"2026-07-29":3,"2026-08-03":1,"2026-08-04":1,"2026-08-05":1,"2026-08-08":1,"2026-08-09":1,"2026-08-16":3,"2026-08-19":8,"2026-08-24":3,"2026-08-25":4,"2026-08-27":2,"2026-08-29":2,"2026-08-30":4,"2026-09-04":3,"2026-09-14":1,"2026-09-15":3,"2026-09-18":14,"2026-10-07":12,"2026-10-21":18,"2026-10-23":3,"2026-10-25":2,"2026-10-26":6,"2026-10-30":9,"2026-11-01":7,"2026-11-02":32,"2026-11-03":32,"2026-11-04":4,"2026-11-07":9,"2026-11-08":6,"2026-11-09":23,"2026-11-11":3,"2026-11-12":12,"2026-11-16":8,"2026-11-17":18,"2026-11-18":22,"2026-11-22":3,"2026-11-23":3,"2026-11-24":6,"2026-11-25":10,"2026-11-27":16,"2026-11-28":11,"2026-11-29":2,"2026-11-30":10,"2026-12-01":14,"2026-12-02":13,"2026-12-03":19,"2026-12-04":28,"2026-12-05":46,"2026-12-08":8,"2026-12-15":17,"2026-12-16":51,"2026-12-17":5,"2026-12-18":26,"2026-12-19":5,"2026-12-20":28,"2026-12-21":42,"2026-12-22":62,"2026-12-23":3};
+
+        function dateKey(d) {
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
         function generateContributionGrid() {
             const grid = document.getElementById('contribGrid');
-            const today = new Date();
-            const startDate = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
+            const year = 2026;
+            const start = new Date(year, 0, 1);
+            const dayCount = ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) ? 366 : 365;
 
-            // Generate 365 days of contributions at 80% density
-            const contributions = [];
-            let totalEdits = 0;
-            let maxStreak = 0;
-            let currentStreak = 0;
-            const targetAvg = 1375;
-
-            for (let i = 0; i < 365; i++) {
-                const date = new Date(startDate);
-                date.setDate(date.getDate() + i);
-
-                // 80% chance of having edits that day (20% zero days)
-                if (Math.random() < 0.2) {
-                    contributions.push({
-                        date: date,
-                        edits: 0,
-                        level: 0,
-                        day: date.getDay()
-                    });
-                    currentStreak = 0;
-                    continue;
-                }
-
-                // Generate realistic contribution pattern
-                const dayOfWeek = date.getDay();
-                let baseEdits = Math.random() * 600 + 300; // Base 300-900
-
-                // More edits on weekdays
-                if (dayOfWeek >= 1 && dayOfWeek <= 5) {
-                    baseEdits *= 1.3;
-                }
-
-                // Occasional mega-days (hackathons, crunch time) - reduced frequency
-                if (Math.random() < 0.03) {
-                    baseEdits *= 2.5;
-                }
-
-                // Some lighter days
-                if (Math.random() < 0.15) {
-                    baseEdits *= 0.4;
-                }
-
-                const edits = Math.floor(baseEdits);
-                totalEdits += edits;
-
-                // Calculate streak
-                if (edits > 100) {
-                    currentStreak++;
-                    maxStreak = Math.max(maxStreak, currentStreak);
+            const days = [];
+            let total = 0, active = 0, cur = 0, maxStreak = 0;
+            for (let i = 0; i < dayCount; i++) {
+                const date = new Date(year, 0, 1 + i);
+                const count = COMMIT_DATA[dateKey(date)] || 0;
+                total += count;
+                if (count > 0) {
+                    active++;
+                    cur++;
+                    maxStreak = Math.max(maxStreak, cur);
                 } else {
-                    currentStreak = 0;
+                    cur = 0;
                 }
-
-                // Determine contribution level (0-4) - adjusted thresholds
+                // Contribution level (0-4)
                 let level = 0;
-                if (edits > 1800) level = 4;
-                else if (edits > 1000) level = 3;
-                else if (edits > 400) level = 2;
-                else if (edits > 50) level = 1;
-
-                contributions.push({
-                    date: date,
-                    edits: edits,
-                    level: level,
-                    day: dayOfWeek
-                });
+                if (count >= 10) level = 4;
+                else if (count >= 6) level = 3;
+                else if (count >= 3) level = 2;
+                else if (count >= 1) level = 1;
+                days.push({ date: date, count: count, level: level });
             }
 
-            // Create grid cells
-            contributions.forEach((contrib, index) => {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            // Leading blanks: Sunday-first week rows, aligned to Jan 1's weekday
+            for (let b = 0; b < start.getDay(); b++) {
+                const blank = document.createElement('div');
+                blank.className = 'contrib-cell blank';
+                grid.appendChild(blank);
+            }
+
+            days.forEach((contribution, index) => {
                 const cell = document.createElement('div');
-                cell.className = `contrib-cell level-${contrib.level}`;
-                cell.setAttribute('data-tooltip', `${contrib.edits.toLocaleString()} edits on ${contrib.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`);
+                if (contribution.date.getTime() > today.getTime()) {
+                    // Days that haven't happened yet — leave them empty
+                    cell.className = 'contrib-cell blank';
+                } else {
+                    cell.className = `contrib-cell level-${contribution.level}`;
+                    cell.setAttribute('data-tooltip', `${contribution.count.toLocaleString()} commit${contribution.count === 1 ? '' : 's'} on ${contribution.date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}`);
+                }
 
                 // Stagger animation
                 cell.style.opacity = '0';
@@ -1684,13 +1688,13 @@
                 grid.appendChild(cell);
             });
 
-            // Calculate actual average
-            const actualAvg = Math.floor(totalEdits / 365);
+            // Stats computed live from the same data
+            const perActiveDay = active > 0 ? Math.round(total / active) : 0;
 
             // Animate stats
             setTimeout(() => {
-                animateValue('totalContribs', totalEdits, 0, 2000);
-                animateValue('avgPerDay', actualAvg, 0, 1500);
+                animateValue('totalContribs', total, 0, 2000);
+                animateValue('avgPerDay', perActiveDay, 0, 1500);
                 animateValue('maxStreak', maxStreak, 0, 100);
             }, 500);
         }
